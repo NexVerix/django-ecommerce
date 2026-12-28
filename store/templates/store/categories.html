@@ -1,0 +1,19 @@
+{% extends 'store/base.html' %}
+{% block title %}Shop by category | NexVerix Market{% endblock %}
+{% block content %}
+<section class="category-hero section-wrap">
+  <span class="eyebrow">EXPLORE BY CATEGORY</span>
+  <h1 class="page-title">Find your <em>kind of thing.</em></h1>
+  <p class="category-intro">Browse the collection by the things you love and use every day.</p>
+</section>
+<section class="category-grid-wrap section-wrap">
+  <div class="category-grid">
+    {% for category in categories %}
+    <a class="category-tile" href="{% url 'category_detail' category.slug %}">
+      <img src="{{ category.image }}" alt="{{ category.name }}" loading="lazy">
+      <span class="category-tile-overlay"><span>{{ category.count }} products</span><strong>{{ category.name }}</strong><span class="category-arrow">↗</span></span>
+    </a>
+    {% empty %}<p>No categories available yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
