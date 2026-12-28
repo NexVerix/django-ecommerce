@@ -6,13 +6,13 @@
   <div class="product-detail-layout">
     <div class="product-detail-image"><img src="{{ product.image }}" alt="{{ product.title }}"></div>
     <div class="product-detail-copy">
-      <span class="eyebrow">{{ product.category|upper }}</span>
+      <span class="eyebrow">{{ product.category|upper }} / ITEM DETAILS</span>
       <h1>{{ product.title }}</h1>
       <strong class="detail-price">${{ product.price|floatformat:2 }}</strong>
-      <p class="detail-description">A thoughtfully selected everyday essential, chosen for its practical design and easy fit into your daily routine.</p>
-      <ul class="detail-points"><li>Carefully selected everyday design</li><li>Simple and convenient shopping</li><li>Secure checkout with Stripe</li></ul>
+      
+      
       <form method="POST" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="button button-dark detail-add" type="submit">Add to bag <span>＋</span></button></form>
-      <p class="detail-note">Demo catalogue item. Product details and availability can be updated by the store administrator.</p>
+      
     </div>
   </div>
 </section>
