@@ -1,47 +1,62 @@
 {% extends 'store/base.html' %}
 
 {% block content %}
-
 <h2 class="text-xl font-bold mb-4">Your Cart</h2>
 
 {% for item in items %}
 <div class="bg-white p-4 mb-3 shadow flex justify-between items-center">
-
     <div>
         <p class="font-bold">{{ item.product.title }}</p>
         <p>${{ item.product.price }}</p>
     </div>
 
-    <form method="POST" action="/update/{{ item.id }}/">
+    <form method="POST" action="{% url 'update_quantity' item.id %}">
         {% csrf_token %}
-        <input type="number" name="quantity" value="{{ item.quantity }}"
-               class="border w-16 p-1">
+        <input type="number" name="quantity" min="1" max="99" value="{{ item.quantity }}" class="border w-16 p-1">
         <button class="bg-blue-500 text-white px-2 py-1">Update</button>
     </form>
 
-    <a href="/remove/{{ item.id }}/"
-       class="bg-red-500 text-white px-3 py-1">
-       Remove
-    </a>
-
+    <form method="POST" action="{% url 'remove_from_cart' item.id %}">
+        {% csrf_token %}
+        <button class="bg-red-500 text-white px-3 py-1">Remove</button>
+    </form>
 </div>
+{% empty %}
+<p>Your cart is empty.</p>
 {% endfor %}
 
 <h3 class="mt-4 font-bold">Total: ${{ total }}</h3>
 
+{% if items %}
 <button id="checkout-btn" class="bg-green-500 text-white px-4 py-2 mt-4">
     Checkout
 </button>
+{% endif %}
 
 <script src="https://js.stripe.com/v3/"></script>
 <script>
-const stripe = Stripe("YOUR_PUBLIC_KEY");
-
-document.getElementById("checkout-btn").addEventListener("click", () => {
-    fetch("/checkout/")
-    .then(res => res.json())
-    .then(data => stripe.redirectToCheckout({ sessionId: data.id }));
-});
+const checkoutButton = document.getElementById("checkout-btn");
+if (checkoutButton) {
+    checkoutButton.addEventListener("click", async () => {
+        checkoutButton.disabled = true;
+        try {
+            const response = await fetch("{% url 'checkout' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                    "Content-Type": "application/json"
+                }
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "Unable to start checkout.");
+            const stripe = Stripe("{{ stripe_public_key|escapejs }}");
+            const result = await stripe.redirectToCheckout({sessionId: data.id});
+            if (result.error) throw result.error;
+        } catch (error) {
+            alert(error.message || "Checkout failed. Please try again.");
+            checkoutButton.disabled = false;
+        }
+    });
+}
 </script>
-
 {% endblock %}
