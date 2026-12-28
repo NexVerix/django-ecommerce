@@ -8,7 +8,7 @@
   <title>{% block title %}NexVerix Store{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
@@ -38,7 +38,7 @@
   <div class="messages-wrap">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}</div>
 {% endif %}
 <main>{% block content %}{% endblock %}</main>
-<footer class="site-footer"><div class="footer-inner"><a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-mark">N</span><span>NEXVERIX<span class="brand-sub">MARKET</span></span></a><p>Thoughtful finds for everyday living.</p><span>© {% now "Y" %} NexVerix Market</span></div></footer>
+<footer class="site-footer"><div class="footer-inner"><a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-mark">N</span><span>NEXVERIX<span class="brand-sub">MARKET</span></span></a><p>Everyday goods, in one place.</p><span>© {% now "Y" %} NexVerix Market</span></div></footer>
 <script src="{% static 'js/script.js' %}"></script>
 </body>
 </html>
