@@ -3,9 +3,9 @@
 {% block content %}
 <section class="category-heading section-wrap">
   <a class="back-link" href="{% url 'categories' %}">← All categories</a>
-  <span class="eyebrow">THE COLLECTION / CATEGORY</span>
+  <span class="eyebrow">BROWSE / {{ category|upper }}</span>
   <h1 class="page-title">{{ category }}</h1>
-  <p class="category-intro">Explore our {{ category|lower }} collection.</p>
+  <p class="category-intro">A look at everything currently listed in {{ category|lower }}.</p>
   <form method="GET" class="filter-bar category-filter">
     <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search {{ category|lower }}"></label>
     <select name="sort" aria-label="Sort products">
@@ -21,7 +21,7 @@
     {% for product in products %}
     <article class="product-card">
       <a class="product-image" href="{% url 'product_detail' product.id %}"><img src="{{ product.image }}" alt="{{ product.title }}" loading="lazy"><span class="product-category">{{ category }}</span></a>
-      <div class="product-info"><div><h3><a href="{% url 'product_detail' product.id %}">{{ product.title }}</a></h3><p class="product-note">A considered everyday essential</p></div><strong class="product-price">${{ product.price|floatformat:2 }}</strong></div>
+      <div class="product-info"><div><h3><a href="{% url 'product_detail' product.id %}">{{ product.title }}</a></h3></div><strong class="product-price">${{ product.price|floatformat:2 }}</strong></div>
       <form method="POST" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="add-button" type="submit">Add to bag <span aria-hidden="true">＋</span></button></form>
     </article>
     {% empty %}
