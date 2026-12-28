@@ -49,9 +49,8 @@ if (checkoutButton) {
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.error || "Unable to start checkout.");
-            const stripe = Stripe("{{ stripe_public_key|escapejs }}");
-            const result = await stripe.redirectToCheckout({sessionId: data.id});
-            if (result.error) throw result.error;
+            if (!data.url) throw new Error("Stripe did not return a checkout URL.");
+            window.location.assign(data.url);
         } catch (error) {
             alert(error.message || "Checkout failed. Please try again.");
             checkoutButton.disabled = false;
