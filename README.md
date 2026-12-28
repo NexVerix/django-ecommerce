@@ -11,7 +11,7 @@
 A small Django storefront project built under NexVerix. It includes product browsing, category pages, a cart, user accounts and a Stripe Checkout flow. The storefront is currently populated with sample products, so it is ready for development and testing rather than a finished shop with a real inventory.
 
 **Live site:** https://django-ecommerce-jbznahegb-nexverix1.vercel.app  
-**Repository:** https://github.com/NexVerix/django-ecommerce
+
 
 ## Screenshots
 
