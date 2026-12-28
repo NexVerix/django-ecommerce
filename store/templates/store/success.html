@@ -1,14 +1,1 @@
-{% extends 'store/base.html' %}
-
-{% block content %}
-
-<div class="text-center">
-    <h2 class="text-2xl font-bold text-green-600">Payment Successful 🎉</h2>
-    <p class="mt-2">Your order has been placed successfully.</p>
-
-    <a href="/" class="bg-blue-500 text-white px-4 py-2 mt-4 inline-block">
-        Continue Shopping
-    </a>
-</div>
-
-{% endblock %}
+{% extends 'store/base.html' %}{% block title %}Order confirmed | NexVerix Market{% endblock %}{% block content %}<section class="success-panel"><span class="eyebrow">PAYMENT CONFIRMED</span><h1>Thank you for your order.</h1><p>Your payment has been verified and your order is placed.</p>{% if order %}<p class="product-note">Order #{{ order.id }}</p>{% endif %}<a class="button button-dark" href="{% url 'home' %}">Continue shopping ↗</a></section>{% endblock %}

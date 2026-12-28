@@ -1,13 +1,1 @@
-{% extends 'store/base.html' %}
-
-{% block content %}
-<h2 class="text-xl font-bold mb-4">Login</h2>
-
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-
-    <button class="bg-green-500 text-white px-4 py-2">Login</button>
-</form>
-
-{% endblock %}
+{% extends 'store/base.html' %}{% block title %}Log in | NexVerix Market{% endblock %}{% block content %}<section class="form-panel"><span class="eyebrow">WELCOME BACK</span><h1>Log in.</h1><form method="POST">{% csrf_token %}{{ form.as_p }}<button class="button button-dark" type="submit">Log in ↗</button></form><p class="product-note">New here? <a href="{% url 'signup' %}"><u>Create an account</u></a></p></section>{% endblock %}

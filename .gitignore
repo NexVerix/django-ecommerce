@@ -1,73 +1,39 @@
-# ----------------------
 # Python
-# ----------------------
 __pycache__/
 *.py[cod]
 *$py.class
 
-# ----------------------
 # Django
-# ----------------------
 *.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+staticfiles/
+media/
 
-# ----------------------
-# Virtual Environment
-# ----------------------
+# Virtual environments
 venv/
 env/
 ENV/
 .venv/
 
-# ----------------------
-# Environment Variables
-# ----------------------
+# Environment variables
 .env
 .env.*
+!.env.example
 
-# ----------------------
-# Static & Media (optional)
-# ----------------------
-/staticfiles/
-/media/
-
-# ----------------------
-# VS Code
-# ----------------------
+# Editors and operating systems
 .vscode/
-
-# ----------------------
-# PyCharm
-# ----------------------
 .idea/
-
-# ----------------------
-# OS Files
-# ----------------------
 .DS_Store
 Thumbs.db
 
-----------------------
-# Migrations (optional)
-----------------------
-# Uncomment if you DON'T want migrations
-**/migrations/*
-!**/migrations/__init__.py
-
-# ----------------------
-# Node (if Tailwind CLI used)
-# ----------------------
+# Node build artifacts
 node_modules/
 package-lock.json
 yarn.lock
 
-# ----------------------
-# Build / Cache
-# ----------------------
+# Build / cache
 *.cache
 *.tmp
-
-# optional files 
 superuser.txt
