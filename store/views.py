@@ -24,7 +24,7 @@ FAKE_STORE_API = "https://fakestoreapi.com"
 PRODUCT_CATALOG = [
     {"id": 1, "title": "Everyday Minimal Sneakers", "price": 54.00, "category": "Footwear", "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85"},
     {"id": 2, "title": "Classic Leather Backpack", "price": 79.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85"},
-    {"id": 3, "title": "Studio Wireless Headphones", "price": 89.00, "category": "Electronics", "image": "https://images.unsplash.com/photo-150 Bluetooth- headphones?w=900&q=85"},
+    {"id": 3, "title": "Studio Wireless Headphones", "price": 89.00, "category": "Electronics", "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=85"},
     {"id": 4, "title": "Modern Ceramic Table Lamp", "price": 42.00, "category": "Home", "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&q=85"},
     {"id": 5, "title": "Everyday Cotton Tote", "price": 24.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900&q=85"},
     {"id": 6, "title": "Essential Analog Watch", "price": 115.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900&q=85"},
