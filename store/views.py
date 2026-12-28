@@ -190,7 +190,7 @@ def create_checkout_session(request):
         return HttpResponseBadRequest("Unable to start checkout right now. Please try again.")
 
     from django.http import JsonResponse
-    return JsonResponse({"id": session.id})
+    return JsonResponse({"url": session.url})
 
 
 @login_required(login_url="/login/")
