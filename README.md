@@ -15,37 +15,27 @@ A small Django storefront project built under NexVerix. It includes product brow
 
 ## Screenshots
 
-A few screens from the current storefront:
+Add the corresponding image files to the `screenshot/` folder using these exact names. The images will appear here once uploaded.
 
 <table>
   <tr>
     <td width="50%">
-      <img src="screenshots/Home_page.png" alt="Storefront home page" width="100%">
-      <p align="center"><sub>Storefront</sub></p>
+      <img src="screenshot/Homepage.png" alt="Homepage" width="100%">
+      <p align="center"><sub>Homepage</sub></p>
     </td>
     <td width="50%">
-      <img src="screenshots/Cart.png" alt="Shopping cart" width="100%">
-      <p align="center"><sub>Shopping cart</sub></p>
+      <img src="screenshot/Shop.png" alt="Shop page" width="100%">
+      <p align="center"><sub>Shop</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <img src="screenshots/Login.png" alt="Login page" width="100%">
+      <img src="screenshot/Login.png" alt="Login page" width="100%">
       <p align="center"><sub>Login</sub></p>
     </td>
     <td width="50%">
-      <img src="screenshots/SIgnup.png" alt="Sign up page" width="100%">
-      <p align="center"><sub>Sign up</sub></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <img src="screenshots/Order_History.png" alt="Order history page" width="100%">
-      <p align="center"><sub>Order history</sub></p>
-    </td>
-    <td width="50%">
-      <img src="screenshots/Payment_Page.png" alt="Stripe checkout page" width="100%">
-      <p align="center"><sub>Checkout</sub></p>
+      <img src="screenshot/Signup.png" alt="Signup page" width="100%">
+      <p align="center"><sub>Signup</sub></p>
     </td>
   </tr>
 </table>
@@ -167,7 +157,7 @@ Stripe should remain in test mode until the payment flow, webhook handling and o
 .
 ├── dashboard/       # Store dashboard views and URLs
 ├── ecommerce/       # Django project settings and root URLs
-├── screenshots/     # Interface screenshots
+├── screenshot/      # Homepage, shop, login and signup screenshots
 ├── static/          # CSS and other static assets
 ├── store/           # Storefront, cart, products and orders
 ├── manage.py
