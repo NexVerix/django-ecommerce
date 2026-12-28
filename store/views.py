@@ -9,6 +9,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.text import slugify
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 
@@ -69,6 +70,51 @@ def home(request):
         products = [p for p in products if Decimal(str(p.get("price", 0))) <= max_price]
 
     return render(request, "store/home.html", {"products": products, "categories": categories})
+
+
+
+@require_GET
+def categories_view(request):
+    products = fetch_products()
+    categories = []
+    for name in sorted({p["category"] for p in products}):
+        items = [p for p in products if p["category"] == name]
+        categories.append({"name": name, "slug": slugify(name), "count": len(items), "image": items[0]["image"]})
+    return render(request, "store/categories.html", {"categories": categories})
+
+
+@require_GET
+def category_detail(request, category_slug):
+    products = fetch_products()
+    category_name = next((p["category"] for p in products if slugify(p["category"]) == category_slug), None)
+    if category_name is None:
+        from django.http import Http404
+        raise Http404("Category not found")
+    matching = [p for p in products if p["category"] == category_name]
+    query = request.GET.get("q", "").strip().lower()
+    sort = request.GET.get("sort", "featured")
+    if query:
+        matching = [p for p in matching if query in p["title"].lower()]
+    if sort == "price-low":
+        matching.sort(key=lambda p: p["price"])
+    elif sort == "price-high":
+        matching.sort(key=lambda p: p["price"], reverse=True)
+    elif sort == "name":
+        matching.sort(key=lambda p: p["title"].lower())
+    return render(request, "store/category.html", {
+        "category": category_name, "category_slug": category_slug,
+        "products": matching, "query": request.GET.get("q", ""), "sort": sort,
+    })
+
+
+@require_GET
+def product_detail(request, product_id):
+    product = next((p for p in PRODUCT_CATALOG if p["id"] == product_id), None)
+    if product is None:
+        from django.http import Http404
+        raise Http404("Product not found")
+    related = [p for p in PRODUCT_CATALOG if p["category"] == product["category"] and p["id"] != product_id][:4]
+    return render(request, "store/product_detail.html", {"product": product, "related_products": related})
 
 
 def signup_view(request):
