@@ -1,17 +1,23 @@
+{% extends 'store/base.html' %}
+{% block content %}
 <h2 class="text-xl font-bold mb-4">Products</h2>
-
-<a href="/admin-dashboard/products/add/"
-   class="bg-blue-500 text-white px-4 py-2 mb-4 inline-block">
-   Add Product
-</a>
-
+<form method="POST" action="{% url 'dashboard_add_product' %}" class="mb-6 space-y-2">
+    {% csrf_token %}
+    <input name="title" required placeholder="Title" class="border p-2 block">
+    <input name="price" required type="number" min="0" step="0.01" placeholder="Price" class="border p-2 block">
+    <input name="image" required type="url" placeholder="Image URL" class="border p-2 block">
+    <input name="category" placeholder="Category" class="border p-2 block">
+    <button class="bg-blue-500 text-white px-4 py-2">Add Product</button>
+</form>
 {% for product in products %}
 <div class="bg-white p-3 mb-2 shadow flex justify-between">
     <span>{{ product.title }} - ${{ product.price }}</span>
-
-    <a href="/admin-dashboard/products/delete/{{ product.id }}/"
-       class="bg-red-500 text-white px-2 py-1">
-       Delete
-    </a>
+    <form method="POST" action="{% url 'dashboard_delete_product' product.id %}">
+        {% csrf_token %}
+        <button class="bg-red-500 text-white px-2 py-1">Delete</button>
+    </form>
 </div>
+{% empty %}
+<p>No products found.</p>
 {% endfor %}
+{% endblock %}
