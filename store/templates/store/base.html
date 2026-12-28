@@ -17,6 +17,7 @@
     <a class="brand" href="{% url 'home' %}"><span class="brand-mark">N</span><span>NEXVERIX<span class="brand-sub">MARKET</span></span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="{% url 'home' %}">Shop</a>
+      <a href="{% url 'categories' %}">Categories</a>
       {% if user.is_authenticated %}
         <a href="{% url 'orders' %}">My orders</a>
         <a href="{% url 'cart' %}">Cart</a>
