@@ -1,61 +1,14 @@
-{% extends 'store/base.html' %}
-
-{% block content %}
-<h2 class="text-xl font-bold mb-4">Your Cart</h2>
-
+{% extends 'store/base.html' %}{% block title %}Your bag | NexVerix Market{% endblock %}{% block content %}
+<h1 class="page-title">Your bag</h1>
 {% for item in items %}
-<div class="bg-white p-4 mb-3 shadow flex justify-between items-center">
-    <div>
-        <p class="font-bold">{{ item.product.title }}</p>
-        <p>${{ item.product.price }}</p>
-    </div>
-
-    <form method="POST" action="{% url 'update_quantity' item.id %}">
-        {% csrf_token %}
-        <input type="number" name="quantity" min="1" max="99" value="{{ item.quantity }}" class="border w-16 p-1">
-        <button class="bg-blue-500 text-white px-2 py-1">Update</button>
-    </form>
-
-    <form method="POST" action="{% url 'remove_from_cart' item.id %}">
-        {% csrf_token %}
-        <button class="bg-red-500 text-white px-3 py-1">Remove</button>
-    </form>
-</div>
-{% empty %}
-<p>Your cart is empty.</p>
-{% endfor %}
-
-<h3 class="mt-4 font-bold">Total: ${{ total }}</h3>
-
-{% if items %}
-<button id="checkout-btn" class="bg-green-500 text-white px-4 py-2 mt-4">
-    Checkout
-</button>
-{% endif %}
-
-<script src="https://js.stripe.com/v3/"></script>
+<section class="cart-row">
+  <div><strong>{{ item.product.title }}</strong><p class="product-note">${{ item.product.price|floatformat:2 }} each</p></div>
+  <form method="POST" action="{% url 'update_quantity' item.id %}">{% csrf_token %}<label for="qty-{{ item.id }}">Qty</label><input id="qty-{{ item.id }}" type="number" name="quantity" min="1" max="99" value="{{ item.quantity }}"><button class="secondary-button">Update</button></form>
+  <form method="POST" action="{% url 'remove_from_cart' item.id %}">{% csrf_token %}<button class="danger-button">Remove</button></form>
+</section>
+{% empty %}<div class="success-panel"><h2>Your bag is waiting.</h2><p class="product-note">Find something you'll love in our collection.</p><a class="button button-dark" href="{% url 'home' %}">Continue shopping</a></div>{% endfor %}
+{% if items %}<div class="cart-summary"><strong>Total: ${{ total|floatformat:2 }}</strong><button id="checkout-btn" class="button button-dark">Continue to checkout ↗</button></div>{% endif %}
 <script>
-const checkoutButton = document.getElementById("checkout-btn");
-if (checkoutButton) {
-    checkoutButton.addEventListener("click", async () => {
-        checkoutButton.disabled = true;
-        try {
-            const response = await fetch("{% url 'checkout' %}", {
-                method: "POST",
-                headers: {
-                    "X-CSRFToken": "{{ csrf_token }}",
-                    "Content-Type": "application/json"
-                }
-            });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.error || "Unable to start checkout.");
-            if (!data.url) throw new Error("Stripe did not return a checkout URL.");
-            window.location.assign(data.url);
-        } catch (error) {
-            alert(error.message || "Checkout failed. Please try again.");
-            checkoutButton.disabled = false;
-        }
-    });
-}
-</script>
-{% endblock %}
+const checkoutButton=document.getElementById("checkout-btn");
+if(checkoutButton){checkoutButton.addEventListener("click",async()=>{checkoutButton.disabled=true;checkoutButton.textContent="Connecting to checkout…";try{const response=await fetch("{% url 'checkout' %}",{method:"POST",headers:{"X-CSRFToken":"{{ csrf_token }}","Content-Type":"application/json"}});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to start checkout.");if(!data.url)throw new Error("Checkout URL was not returned.");window.location.assign(data.url);}catch(error){alert(error.message||"Checkout failed. Please try again.");checkoutButton.disabled=false;checkoutButton.textContent="Continue to checkout ↗";}});}
+</script>{% endblock %}
