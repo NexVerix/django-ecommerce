@@ -1,9 +1,54 @@
 # Django Ecommerce
 
+<p>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Django-5.2%2B-092E20?logo=django&logoColor=white" alt="Django 5.2 or newer">
+  <img src="https://img.shields.io/badge/Payments-Stripe-635BFF?logo=stripe&logoColor=white" alt="Stripe payments">
+  <img src="https://img.shields.io/badge/Hosting-Vercel-000000?logo=vercel&logoColor=white" alt="Hosted on Vercel">
+  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite database">
+</p>
+
 A small Django storefront project built under NexVerix. It includes product browsing, category pages, a cart, user accounts and a Stripe Checkout flow. The storefront is currently populated with sample products, so it is ready for development and testing rather than a finished shop with a real inventory.
 
 **Live site:** https://django-ecommerce-jbznahegb-nexverix1.vercel.app  
 **Repository:** https://github.com/NexVerix/django-ecommerce
+
+## Screenshots
+
+A few screens from the current storefront:
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="screenshots/Home_page.png" alt="Storefront home page" width="100%">
+      <p align="center"><sub>Storefront</sub></p>
+    </td>
+    <td width="50%">
+      <img src="screenshots/Cart.png" alt="Shopping cart" width="100%">
+      <p align="center"><sub>Shopping cart</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="screenshots/Login.png" alt="Login page" width="100%">
+      <p align="center"><sub>Login</sub></p>
+    </td>
+    <td width="50%">
+      <img src="screenshots/SIgnup.png" alt="Sign up page" width="100%">
+      <p align="center"><sub>Sign up</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="screenshots/Order_History.png" alt="Order history page" width="100%">
+      <p align="center"><sub>Order history</sub></p>
+    </td>
+    <td width="50%">
+      <img src="screenshots/Payment_Page.png" alt="Stripe checkout page" width="100%">
+      <p align="center"><sub>Checkout</sub></p>
+    </td>
+  </tr>
+</table>
 
 ## What it includes
 
