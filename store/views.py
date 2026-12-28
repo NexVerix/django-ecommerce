@@ -19,15 +19,27 @@ stripe.api_key = settings.STRIPE_SECRET_KEY
 FAKE_STORE_API = "https://fakestoreapi.com"
 
 
+# A built-in starter catalogue keeps the storefront available even when external
+# product APIs are blocked. Replace or extend these entries through the admin later.
+PRODUCT_CATALOG = [
+    {"id": 1, "title": "Everyday Minimal Sneakers", "price": 54.00, "category": "Footwear", "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85"},
+    {"id": 2, "title": "Classic Leather Backpack", "price": 79.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85"},
+    {"id": 3, "title": "Studio Wireless Headphones", "price": 89.00, "category": "Electronics", "image": "https://images.unsplash.com/photo-150 Bluetooth- headphones?w=900&q=85"},
+    {"id": 4, "title": "Modern Ceramic Table Lamp", "price": 42.00, "category": "Home", "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&q=85"},
+    {"id": 5, "title": "Everyday Cotton Tote", "price": 24.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900&q=85"},
+    {"id": 6, "title": "Essential Analog Watch", "price": 115.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900&q=85"},
+    {"id": 7, "title": "Soft Knit Throw Blanket", "price": 48.00, "category": "Home", "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=85"},
+    {"id": 8, "title": "Performance Water Bottle", "price": 19.00, "category": "Lifestyle", "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=900&q=85"},
+    {"id": 9, "title": "Everyday Running Shoes", "price": 68.00, "category": "Footwear", "image": "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=900&q=85"},
+    {"id": 10, "title": "Minimal Desk Organizer", "price": 29.00, "category": "Home", "image": "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=900&q=85"},
+    {"id": 11, "title": "Compact Digital Camera", "price": 249.00, "category": "Electronics", "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=85"},
+    {"id": 12, "title": "Polarized Everyday Sunglasses", "price": 39.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=900&q=85"},
+]
+
+
 def fetch_products():
-    try:
-        response = requests.get(f"{FAKE_STORE_API}/products", timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        return data if isinstance(data, list) else []
-    except (requests.RequestException, ValueError):
-        logger.exception("Could not retrieve products from FakeStoreAPI")
-        return []
+    """Return the built-in catalogue; no third-party API is required."""
+    return [product.copy() for product in PRODUCT_CATALOG]
 
 
 @require_GET
@@ -96,14 +108,9 @@ def logout_view(request):
 @require_POST
 @login_required(login_url="/login/")
 def add_to_cart(request, product_id):
-    try:
-        response = requests.get(f"{FAKE_STORE_API}/products/{product_id}", timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        if not isinstance(data, dict) or "title" not in data:
-            raise ValueError("Invalid product response")
-    except (requests.RequestException, ValueError):
-        messages.error(request, "That product is currently unavailable. Please try again.")
+    data = next((p for p in PRODUCT_CATALOG if p["id"] == product_id), None)
+    if data is None:
+        messages.error(request, "That product is currently unavailable.")
         return redirect("home")
 
     product, _ = Product.objects.get_or_create(
@@ -111,7 +118,7 @@ def add_to_cart(request, product_id):
         defaults={
             "price": Decimal(str(data["price"])),
             "image": data["image"],
-            "category": data.get("category", "general"),
+            "category": data["category"],
         },
     )
     cart, _ = Cart.objects.get_or_create(user=request.user)
@@ -120,7 +127,6 @@ def add_to_cart(request, product_id):
         item.quantity += 1
         item.save(update_fields=["quantity"])
     return redirect("cart")
-
 
 @login_required(login_url="/login/")
 def cart_view(request):
