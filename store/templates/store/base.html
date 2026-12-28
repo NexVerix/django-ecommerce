@@ -2,43 +2,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <title>{% block title %}Store{% endblock %}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>{% block title %}NexVerix Store{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-<nav class="bg-blue-600 p-4 text-white flex justify-between">
-    <div>
-        <a href="{% url 'home' %}">Store</a>
-        <a href="{% url 'cart' %}" class="ml-4">Cart</a>
-        <a href="{% url 'orders' %}" class="ml-4">Orders</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">N</span><span>NEXVERIX<span class="brand-sub">MARKET</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{% url 'home' %}">Shop</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'orders' %}">My orders</a>
+        <a href="{% url 'cart' %}">Cart</a>
+      {% endif %}
+    </nav>
+    <div class="header-actions">
+      {% if user.is_authenticated %}
+        <span class="welcome-user">Hi, {{ user.username }}</span>
+        <form method="POST" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button" type="submit">Log out</button></form>
+      {% else %}
+        <a class="nav-login" href="{% url 'login' %}">Log in</a>
+        <a class="button button-dark button-small" href="{% url 'signup' %}">Create account</a>
+      {% endif %}
     </div>
-    <div>
-        {% if user.is_authenticated %}
-            <form method="POST" action="{% url 'logout' %}" class="inline">
-                {% csrf_token %}
-                <button type="submit">Logout</button>
-            </form>
-        {% else %}
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'signup' %}" class="ml-2">Signup</a>
-        {% endif %}
-    </div>
-</nav>
-
+  </div>
+</header>
 {% if messages %}
-<div class="p-4">
-    {% for message in messages %}
-    <p class="mb-2">{{ message }}</p>
-    {% endfor %}
-</div>
+  <div class="messages-wrap">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}</div>
 {% endif %}
-
-<div class="p-6">
-{% block content %}{% endblock %}
-</div>
+<main>{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-mark">N</span><span>NEXVERIX<span class="brand-sub">MARKET</span></span></a><p>Thoughtful finds for everyday living.</p><span>© {% now "Y" %} NexVerix Market</span></div></footer>
 <script src="{% static 'js/script.js' %}"></script>
 </body>
 </html>
