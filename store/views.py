@@ -222,6 +222,11 @@ def success(request):
         return redirect("orders")
 
     total = sum((item.product.price * item.quantity for item in items), Decimal("0.00"))
+    # Do not create an order from a cart that changed after checkout began.
+    if session.get("currency") != "usd" or session.get("amount_total") != int(total * 100):
+        messages.error(request, "Your cart changed after checkout. Contact support so we can verify the payment.")
+        return redirect("cart")
+
     order, created = Order.objects.get_or_create(
         stripe_session_id=session_id,
         defaults={"user": request.user, "total": total},
