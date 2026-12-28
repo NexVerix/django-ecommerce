@@ -28,7 +28,7 @@
   <div class="product-grid">
     {% for product in products %}
     <article class="product-card">
-      <a class="product-image" href="#product-{{ product.id }}"><img src="{{ product.image }}" alt="{{ product.title }}" loading="lazy"><span class="product-category">{{ product.category }}</span></a>
+      <a class="product-image" href="{% url 'product_detail' product.id %}"><img src="{{ product.image }}" alt="{{ product.title }}" loading="lazy"><span class="product-category">{{ product.category }}</span></a>
       <div class="product-info"><div><h3>{{ product.title }}</h3><p class="product-note">A considered everyday essential</p></div><strong class="product-price">${{ product.price|floatformat:2 }}</strong></div>
       <form method="POST" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="add-button" type="submit">Add to bag <span aria-hidden="true">＋</span></button></form>
     </article>
