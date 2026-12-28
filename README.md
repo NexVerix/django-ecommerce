@@ -136,4 +136,4 @@ If you spot a bug or have an improvement in mind, open an issue or send a pull r
 
 ## License
 
-The repository currently describes the project as MIT licensed. See the license file in the repository for the terms.
+There is no license file in the repository at the moment. Add one if you intend to distribute the project under specific terms.
