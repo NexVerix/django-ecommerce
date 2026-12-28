@@ -34,7 +34,7 @@ Add the corresponding image files to the `screenshot/` folder using these exact 
       <p align="center"><sub>Login</sub></p>
     </td>
     <td width="50%">
-      <img src="screenshot/Signup.png" alt="Signup page" width="100%">
+      <img src="screenshot/Singup.png" alt="Signup page" width="100%">
       <p align="center"><sub>Signup</sub></p>
     </td>
   </tr>
