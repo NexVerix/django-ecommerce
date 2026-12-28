@@ -3,20 +3,20 @@
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
-    <span class="eyebrow"><span class="eyebrow-line"></span> THE EVERYDAY EDIT</span>
-    <h1>Good things.<br><em>Well chosen.</em></h1>
-    <p>Discover useful, beautifully considered pieces for the way you live, work and unwind.</p>
-    <a class="button button-light" href="#collection">Explore collection <span aria-hidden="true">↘</span></a>
+    <span class="eyebrow"><span class="eyebrow-line"></span> THE NEXVERIX EDIT</span>
+    <h1>Useful things.<br><em>Chosen well.</em></h1>
+    <p>A small collection of everyday pieces for home, work and wherever the day takes you.</p>
+    <a class="button button-light" href="#collection">Browse the shop <span aria-hidden="true">↘</span></a>
   </div>
   <div class="hero-art">
     <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=1400&q=90" alt="Curated neutral home and lifestyle objects">
-    <div class="hero-stamp"><span>CURATED</span><strong>FOR<br>DAILY<br>LIVING</strong><span>EST. 2026</span></div>
+    
   </div>
-  <div class="hero-bottom"><span>DESIGNED TO FIT YOUR EVERYDAY</span><span>01 — 04 / COLLECTION</span></div>
+  <div class="hero-bottom"><span>A FEW GOOD FINDS, ALL IN ONE PLACE</span><span>THE NEXVERIX EDIT</span></div>
 </section>
-<section class="benefits" aria-label="Store benefits"><div><span>01</span><strong>Curated essentials</strong><small>Useful things, picked with care</small></div><div><span>02</span><strong>Simple shopping</strong><small>A clean, easy experience</small></div><div><span>03</span><strong>Secure checkout</strong><small>Payments powered by Stripe</small></div></section>
+
 <section class="collection section-wrap" id="collection">
-  <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>Find your next <em>favorite.</em></h2></div><p>Everyday pieces with a little extra thought behind them.</p></div>
+  <div class="section-heading"><div><span class="eyebrow">ON THE SHELVES</span><h2>A few things <em>worth a look.</em></h2></div><p>From useful home pieces to things you can take with you.</p></div>
   <form method="GET" class="filter-bar">
     <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search the collection"></label>
     <select name="category" aria-label="Filter by category"><option value="">All categories</option>{% for cat in categories %}<option value="{{ cat }}" {% if request.GET.category == cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select>
@@ -29,7 +29,7 @@
     {% for product in products %}
     <article class="product-card">
       <a class="product-image" href="{% url 'product_detail' product.id %}"><img src="{{ product.image }}" alt="{{ product.title }}" loading="lazy"><span class="product-category">{{ product.category }}</span></a>
-      <div class="product-info"><div><h3>{{ product.title }}</h3><p class="product-note">A considered everyday essential</p></div><strong class="product-price">${{ product.price|floatformat:2 }}</strong></div>
+      <div class="product-info"><div><h3>{{ product.title }}</h3></div><strong class="product-price">${{ product.price|floatformat:2 }}</strong></div>
       <form method="POST" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="add-button" type="submit">Add to bag <span aria-hidden="true">＋</span></button></form>
     </article>
     {% empty %}
@@ -37,5 +37,5 @@
     {% endfor %}
   </div>
 </section>
-<section class="closing-banner"><span class="eyebrow">A LITTLE LESS ORDINARY</span><h2>Make room for<br><em>better everyday.</em></h2><a href="#collection" class="text-link">Shop the collection ↗</a></section>
+
 {% endblock %}
