@@ -1,0 +1,32 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ category }} | NexVerix Market{% endblock %}
+{% block content %}
+<section class="category-heading section-wrap">
+  <a class="back-link" href="{% url 'categories' %}">← All categories</a>
+  <span class="eyebrow">THE COLLECTION / CATEGORY</span>
+  <h1 class="page-title">{{ category }}</h1>
+  <p class="category-intro">Explore our {{ category|lower }} collection.</p>
+  <form method="GET" class="filter-bar category-filter">
+    <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search {{ category|lower }}"></label>
+    <select name="sort" aria-label="Sort products">
+      <option value="featured" {% if sort == "featured" %}selected{% endif %}>Featured</option>
+      <option value="price-low" {% if sort == "price-low" %}selected{% endif %}>Price: low to high</option>
+      <option value="price-high" {% if sort == "price-high" %}selected{% endif %}>Price: high to low</option>
+      <option value="name" {% if sort == "name" %}selected{% endif %}>Name</option>
+    </select>
+    <button class="button button-dark" type="submit">Apply</button>
+    {% if query or sort != "featured" %}<a class="clear-filter" href="{% url 'category_detail' category_slug %}">Reset</a>{% endif %}
+  </form>
+  <div class="product-grid">
+    {% for product in products %}
+    <article class="product-card">
+      <a class="product-image" href="{% url 'product_detail' product.id %}"><img src="{{ product.image }}" alt="{{ product.title }}" loading="lazy"><span class="product-category">{{ category }}</span></a>
+      <div class="product-info"><div><h3><a href="{% url 'product_detail' product.id %}">{{ product.title }}</a></h3><p class="product-note">A considered everyday essential</p></div><strong class="product-price">${{ product.price|floatformat:2 }}</strong></div>
+      <form method="POST" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="add-button" type="submit">Add to bag <span aria-hidden="true">＋</span></button></form>
+    </article>
+    {% empty %}
+    <div class="empty-state"><span>NO MATCHES</span><h3>No products found in {{ category }}.</h3><p>Try another search or reset your filters.</p><a class="button button-dark" href="{% url 'category_detail' category_slug %}">View category</a></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
